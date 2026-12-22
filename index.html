@@ -1,104 +1,486 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>ZIPPY'S PIZZA | Pop-Up Pizza Catering</title>
-  <link rel="stylesheet" href="styles.css">
-</head>
-<body>
-
-  <!-- Top Announcement Bar -->
-  <div class="top-banner">
-    Zippy's Pizza — Live Fire Pop-Up Catering
-  </div>
-
-  <!-- Header & Hero Section -->
-  <header class="hero-section">
-    <div class="logo-wrapper">
-      <img src="images/Pizza png.jpg" alt="Zippy's Neapolitan Pizza" class="hero-pizza">
-    </div>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Zippy's Mobile Pizza Catering Flyer</title>
+    <!-- Load Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+    <!-- Load Google Fonts: Playfair Display for elegant headings & Inter for clean readability -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Playfair+Display:ital,wght@0,600;0,700;0,800;1,500&display=swap" rel="stylesheet">
     
-    <h1 class="main-title">ZIPPY'S PIZZA</h1>
-    <p class="tagline">Live fire cooking &bull; Hand stretched on-site &bull; Choose your menu</p>
-  </header>
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                        serif: ['Playfair Display', 'serif'],
+                    },
+                    colors: {
+                        ember: {
+                            400: '#fb923c',
+                            500: '#f97316',
+                            600: '#ea580c',
+                        },
+                        gold: {
+                            300: '#fde68a',
+                            400: '#fbbf24',
+                            500: '#d97706',
+                        },
+                        charcoal: {
+                            800: '#1f1d1b',
+                            900: '#141210',
+                            950: '#0b0a09',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+    
+    <style>
+        /* Custom background textures & print styling */
+        body {
+            background-color: #0b0a09;
+            background-image: 
+                radial-gradient(circle at 15% 50%, rgba(234, 88, 12, 0.08), transparent 25%),
+                radial-gradient(circle at 85% 30%, rgba(217, 119, 6, 0.08), transparent 25%);
+        }
 
-  <!-- Navigation Bar -->
-  <nav class="nav-bar">
-    <a href="#about">About</a>
-    <a href="#menu">Menu</a>
-    <a href="#gallery">Gallery</a>
-    <a href="#contact">Book Catering</a>
-  </nav>
+        .flyer-page {
+            background: linear-gradient(145deg, #1c1917 0%, #12100e 100%);
+            box-shadow: 0 25px 50px -12px rgba(0, 0, 0, 0.8), 0 0 0 1px rgba(251, 191, 36, 0.15);
+        }
 
-  <!-- Main Content Area -->
-  <main class="container">
+        /* Print Styles so it exports cleanly as a 2-page PDF */
+        @media print {
+            body {
+                background: #12100e !important;
+                -webkit-print-color-adjust: exact !important;
+                print-color-adjust: exact !important;
+                padding: 0 !important;
+            }
+            .no-print {
+                display: none !important;
+            }
+            .flyer-page {
+                box-shadow: none !important;
+                border: 1px solid #332e2a !important;
+                margin: 0 !important;
+                page-break-after: always;
+                break-after: page;
+            }
+        }
+    </style>
+</head>
+<body class="text-stone-100 min-h-screen py-6 px-3 sm:px-6 lg:px-8 antialiased selection:bg-ember-500 selection:text-white">
 
-    <!-- About Section -->
-    <section id="about" class="content-box">
-      <h2 class="section-title title-red">Pop-Up Catering</h2>
-      <p class="section-desc">
-        Bringing high-heat, fresh Neapolitan-style pizza straight to your event. Hand-stretched dough, premium ingredients, and live-fire cooking for an unforgettable culinary experience.
-      </p>
-    </section>
-
-    <!-- Menu Section -->
-    <section id="menu" class="content-box">
-      <h2 class="section-title title-green">The Menu</h2>
-      <p class="section-desc">Customizable catering menus tailored specifically for your private event or gathering.</p>
-      
-      <div class="menu-placeholder">
-        <p>Menu items and custom packages coming soon.</p>
-      </div>
-    </section>
-
-    <!-- Gallery Section -->
-    <section id="gallery" class="content-box">
-      <h2 class="section-title title-red">On-Site Action</h2>
-      <p class="section-desc">A glance at our live-fire setup in action.</p>
-
-      <div class="gallery-grid">
-        <div class="gallery-card">
-          <img src="images/IMG_5779.jpg" alt="Gozney Pizza Oven Fire">
-          <div class="caption">Live-Fire Cooking</div>
+    <!-- Top Action Bar (Hidden when printing) -->
+        <div class="flex flex-wrap items-center justify-center gap-3">
+            <button onclick="copyContactInfo()" class="px-4 py-2.5 rounded-xl bg-stone-800 hover:bg-stone-700 border border-stone-600 text-xs font-medium text-stone-200 transition-all active:scale-95 flex items-center gap-2">
+                <span>📋</span> Copy Contact
+            </button>
+            <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-gradient-to-r from-ember-600 to-gold-500 hover:from-ember-500 hover:to-gold-400 text-white text-xs font-bold uppercase tracking-wide shadow-lg shadow-ember-600/30 transition-all active:scale-95 flex items-center gap-2">
+                <span>🖨️</span> Print / Save as PDF
+            </button>
         </div>
+    </div>
 
-        <div class="gallery-card">
-          <img src="images/IMG_5789.jpg" alt="Hand stretching pizza dough">
-          <div class="caption">Hand-Stretched Dough</div>
-        </div>
+    <!-- Custom Toast Message Box (No alert()) -->
+    <div id="toast" class="fixed bottom-6 right-6 z-50 hidden transform transition-all duration-300 translate-y-4 opacity-0 bg-charcoal-800 border border-gold-400/50 text-stone-100 px-5 py-3 rounded-xl shadow-2xl flex items-center gap-3">
+        <span class="text-gold-400 text-lg">✓</span>
+        <span id="toast-message" class="text-sm font-medium">Copied to clipboard!</span>
+    </div>
 
-        <div class="gallery-card">
-          <img src="images/IMG_5791.jpg" alt="Spoon Sauce on Pizza">
-          <div class="caption">Fresh Tomato Sauce</div>
-        </div>
+    <!-- Flyer Container -->
+    <main class="max-w-4xl mx-auto space-y-10">
 
-        <div class="gallery-card">
-          <img src="images/IMG_5849.jpg" alt="Steve holding finished pizza">
-          <div class="caption">Fresh Out of the Oven</div>
-        </div>
-      </div>
-    </section>
+        <!-- ==================== PAGE 1: PACKAGES & SIGNATURE PIZZAS ==================== -->
+        <section class="flyer-page rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+            <!-- Decorative Corner Accents -->
+            <div class="absolute top-0 left-0 w-24 h-24 border-t-2 border-l-2 border-gold-400/40 rounded-tl-3xl pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-24 h-24 border-t-2 border-r-2 border-gold-400/40 rounded-tr-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 border-b-2 border-l-2 border-gold-400/40 rounded-bl-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-24 h-24 border-b-2 border-r-2 border-gold-400/40 rounded-br-3xl pointer-events-none"></div>
 
-    <!-- Contact & Booking Section -->
-    <section id="contact" class="content-box">
-      <h2 class="section-title title-green">Book Your Event</h2>
-      <p class="section-desc">Ready to bring Zippy's Pizza to your next event? Get in touch with us!</p>
-      
-      <div class="contact-details">
-        <p><strong>Contact:</strong> Steve Dennison (Zippy)</p>
-        <p><strong>Phone:</strong> <a href="tel:6136629744">(613) 662-9744</a></p>
-        <p><strong>Email:</strong> <a href="mailto:steven.dennison160@gmail.com">steven.dennison160@gmail.com</a></p>
-        <p><strong>Instagram:</strong> <a href="https://instagram.com/613pizza" target="_blank">@613pizza</a></p>
-      </div>
-    </section>
+            <!-- Page 1 Header -->
+            <header class="text-center border-b border-stone-700/70 pb-8 mb-8">
+                <div class="inline-flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-ember-600/15 border-2 border-gold-400/50 mb-4 shadow-xl shadow-black/50 overflow-hidden">
+                    <img src="https://drive.google.com/thumbnail?id=1YJs0uqDovHhz_ry7rulT1dcotij-KmnX&sz=w500" alt="Zippy's Mobile Pizza Catering Logo" class="custom-logo w-full h-full object-cover scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-full h-full items-center justify-center text-4xl" style="display: none;" aria-hidden="true">🍕</div>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-white to-gold-300 mb-3">
+                    Zippy's Mobile Pizza Catering
+                </h1>
+                <p class="text-sm sm:text-base font-medium text-ember-400 tracking-wide uppercase">
+                    Fresh-Made Mobile Wood-Fired Style Pizza for Events & Gatherings
+                </p>
+            </header>
 
-  </main>
+            <!-- Pricing & Packages Section -->
+            <div class="mb-10">
+                <div class="flex items-center justify-center gap-3 mb-5">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-300 tracking-wide">Pricing & Packages</h2>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+                </div>
 
-  <!-- Footer -->
-  <footer>
-    <p>&copy; 2026 ZIPPY'S PIZZA. All rights reserved.</p>
-  </footer>
+                <!-- Base Pitch Fee Banner -->
+                <div class="bg-gradient-to-r from-ember-600/20 via-gold-500/15 to-ember-600/20 border border-gold-400/40 rounded-2xl p-4 sm:p-5 mb-5 text-center sm:flex sm:items-center sm:justify-between gap-4">
+                    <div class="text-left">
+                        <span class="inline-block px-2.5 py-0.5 rounded-full bg-gold-400/20 text-gold-300 text-[11px] font-bold uppercase tracking-wider mb-1">Required Base</span>
+                        <h3 class="text-lg font-bold text-white">Base Pitch Fee</h3>
+                        <p class="text-xs sm:text-sm text-stone-300">Includes mobile oven setup, travel, and professional on-site service.</p>
+                    </div>
+                    <div class="mt-3 sm:mt-0 shrink-0">
+                        <span class="font-serif text-3xl sm:text-4xl font-extrabold text-gold-300">200</span>
+                    </div>
+                </div>
 
+                <!-- Package Cards Grid -->
+                <div class="grid grid-cols-1 sm:grid-cols-3 gap-4">
+                    <!-- Americano -->
+                    <div class="bg-stone-900/70 border border-stone-700/70 rounded-2xl p-5 flex flex-col justify-between hover:border-ember-500/50 transition-colors">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Americano Style</h3>
+                                <span class="text-xl font-bold text-ember-400">18</span>
+                            </div>
+                            <p class="text-[11px] uppercase tracking-wider text-stone-400 mb-3">Per Pizza</p>
+                            <p class="text-sm text-stone-300 leading-relaxed">Pepperoni, Cheese, All Dressed</p>
+                        </div>
+                    </div>
+
+                    <!-- Canadese -->
+                    <div class="bg-stone-900/90 border border-gold-400/40 rounded-2xl p-5 flex flex-col justify-between relative shadow-lg shadow-black/40">
+                        <span class="absolute -top-2.5 left-1/2 -translate-x-1/2 px-3 py-0.5 rounded-full bg-gold-400 text-charcoal-950 text-[10px] font-extrabold uppercase tracking-wider">Popular</span>
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-lg font-bold text-gold-300">Canadese Style</h3>
+                                <span class="text-xl font-bold text-gold-300">20</span>
+                            </div>
+                            <p class="text-[11px] uppercase tracking-wider text-stone-400 mb-3">Per Pizza</p>
+                            <p class="text-sm text-stone-300 leading-relaxed">Dolce e Piccante, Margherita, Classico, Americano</p>
+                        </div>
+                    </div>
+
+                    <!-- Napoletana -->
+                    <div class="bg-stone-900/70 border border-stone-700/70 rounded-2xl p-5 flex flex-col justify-between hover:border-ember-500/50 transition-colors">
+                        <div>
+                            <div class="flex items-baseline justify-between gap-2 mb-2">
+                                <h3 class="font-serif text-lg font-bold text-white">Napoletana Style</h3>
+                                <span class="text-xl font-bold text-ember-400">22</span>
+                            </div>
+                            <p class="text-[11px] uppercase tracking-wider text-stone-400 mb-3">Per Pizza</p>
+                            <p class="text-sm text-stone-300 leading-relaxed italic">*Custom pizza menu*</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Signature Pizzas Section -->
+            <div>
+                <div class="flex items-center justify-center gap-3 mb-2">
+                    <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                    <h2 class="font-serif text-xl sm:text-2xl font-bold text-gold-300 tracking-wide">Signature Pizzas</h2>
+                    <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+                </div>
+                <p class="text-center text-xs text-stone-400 mb-6">⭐ Indicates house favorites</p>
+
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-x-8 gap-y-5">
+                    
+                    <!-- Margherita -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white flex items-center gap-1.5">
+                                <span class="text-gold-400 text-sm">⭐</span> Margherita
+                            </h3>
+                            <span class="font-bold text-gold-300 text-base">20</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, buffalo mozzarella, basil, olive oil, and Pecorino garnish</p>
+                    </div>
+
+                    <!-- Americano -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Americano</h3>
+                            <span class="font-bold text-gold-300 text-base">18</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, mozzarella cheese, pepperoni</p>
+                    </div>
+
+                    <!-- Classico -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Classico</h3>
+                            <span class="font-bold text-gold-300 text-base">20</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, mozzarella cheese, pepperoni, green peppers, mushrooms, smoked bacon</p>
+                    </div>
+
+                    <!-- Canadese -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Canadese</h3>
+                            <span class="font-bold text-gold-300 text-base">20</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, mozzarella cheese, pepperoni, mushrooms, maple smoked bacon</p>
+                    </div>
+
+                    <!-- Carnivoro -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Carnivoro</h3>
+                            <span class="font-bold text-gold-300 text-base">22</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, mozzarella cheese, pepperoni, bacon, Oktoberfest sausage</p>
+                    </div>
+
+                    <!-- Dolce e Piccante -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white flex items-center gap-1.5">
+                                <span class="text-gold-400 text-sm">⭐</span> Dolce e Piccante
+                            </h3>
+                            <span class="font-bold text-gold-300 text-base">18</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Chipotle sauce, buffalo mozzarella, pepperoni, Zippy's hot honey</p>
+                    </div>
+
+                    <!-- Aglio e Olio -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Aglio e Olio</h3>
+                            <span class="font-bold text-gold-300 text-base">20</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Pesto sauce, buffalo mozzarella, fresh garlic, olive oil, and fresh basil garnish</p>
+                    </div>
+
+                    <!-- Uccello -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white flex items-center gap-1.5">
+                                <span class="text-gold-400 text-sm">⭐</span> Uccello
+                            </h3>
+                            <span class="font-bold text-gold-300 text-base">22</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Chipotle BBQ sauce, mozzarella cheese, roasted chicken, red onion, basil, and crispy onion</p>
+                    </div>
+
+                    <!-- Zipi alla Gricia -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Zipi alla Gricia</h3>
+                            <span class="font-bold text-gold-300 text-base">20</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Garlic Parmesan sauce, bacon, Pecorino, and basil garnish</p>
+                    </div>
+
+                    <!-- Prosciutto e Funghi -->
+                    <div class="border-b border-stone-800 pb-3">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Prosciutto e Funghi</h3>
+                            <span class="font-bold text-gold-300 text-base">22</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Garlic Parmesan sauce, buffalo mozzarella, prosciutto, oyster mushrooms, Pecorino, and olive oil garnish</p>
+                    </div>
+
+                    <!-- Burrata -->
+                    <div class="border-b border-stone-800 pb-3 md:col-span-2 md:w-1/2 md:mx-auto">
+                        <div class="flex items-baseline justify-between gap-2">
+                            <h3 class="font-serif text-base font-bold text-white">Burrata</h3>
+                            <span class="font-bold text-gold-300 text-base">22</span>
+                        </div>
+                        <p class="text-xs text-stone-400 mt-1 leading-relaxed">Tomato sauce, buffalo mozzarella, basil, olive oil, topped with a fresh burrata and Zippy's hot honey</p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Page 1 Footer Indicator -->
+            <footer class="mt-10 pt-4 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-500">
+                <span>Zippy's Mobile Pizza Catering</span>
+                <span>Page 1 of 2 • Turn over for Signature Apps</span>
+            </footer>
+        </section>
+
+        <!-- ==================== PAGE 2: SIGNATURE APPS & CONTACT ==================== -->
+        <section class="flyer-page rounded-3xl p-6 sm:p-10 lg:p-12 relative overflow-hidden">
+            <!-- Decorative Corner Accents -->
+            <div class="absolute top-0 left-0 w-24 h-24 border-t-2 border-l-2 border-gold-400/40 rounded-tl-3xl pointer-events-none"></div>
+            <div class="absolute top-0 right-0 w-24 h-24 border-t-2 border-r-2 border-gold-400/40 rounded-tr-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 left-0 w-24 h-24 border-b-2 border-l-2 border-gold-400/40 rounded-bl-3xl pointer-events-none"></div>
+            <div class="absolute bottom-0 right-0 w-24 h-24 border-b-2 border-r-2 border-gold-400/40 rounded-br-3xl pointer-events-none"></div>
+
+            <!-- Page 2 Header (Matching Page 1) -->
+            <header class="text-center border-b border-stone-700/70 pb-8 mb-8">
+                <div class="inline-flex items-center justify-center w-24 h-24 sm:w-28 sm:h-28 rounded-full bg-ember-600/15 border-2 border-gold-400/50 mb-4 shadow-xl shadow-black/50 overflow-hidden">
+                    <img src="https://drive.google.com/thumbnail?id=1YJs0uqDovHhz_ry7rulT1dcotij-KmnX&sz=w500" alt="Zippy's Mobile Pizza Catering Logo" class="custom-logo w-full h-full object-cover scale-110" onerror="this.style.display='none'; this.nextElementSibling.style.display='flex';">
+                    <div class="w-full h-full items-center justify-center text-4xl" style="display: none;" aria-hidden="true">🍕</div>
+                </div>
+                <h1 class="font-serif text-3xl sm:text-5xl font-extrabold tracking-tight text-transparent bg-clip-text bg-gradient-to-r from-gold-300 via-white to-gold-300 mb-3">
+                    Zippy's Mobile Pizza Catering
+                </h1>
+                <p class="text-sm sm:text-base font-medium text-ember-400 tracking-wide uppercase">
+                    Fresh-Made Mobile Wood-Fired Style Pizza for Events & Gatherings
+                </p>
+            </header>
+
+            <!-- Signature Apps Section -->
+            <div class="mb-12">
+                <div class="text-center mb-8">
+                    <div class="flex items-center justify-center gap-3 mb-2">
+                        <span class="h-px w-12 bg-gradient-to-r from-transparent to-gold-400/60"></span>
+                        <h2 class="font-serif text-2xl sm:text-3xl font-bold text-gold-300 tracking-wide">Signature Apps</h2>
+                        <span class="h-px w-12 bg-gradient-to-l from-transparent to-gold-400/60"></span>
+                    </div>
+                    <p class="text-sm text-stone-400 italic">Buffet style, charged per person</p>
+                </div>
+
+                <!-- Appetizer Cards Grid (Ingredient-based, clean & spacious) -->
+                <div class="grid grid-cols-1 md:grid-cols-2 gap-5">
+                    
+                    <!-- Garlic Bread with Cheese -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Garlic Bread with Cheese</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">5</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Zippy’s artisan bread, roasted garlic, butter, mozzarella, Italian herbs
+                        </p>
+                    </div>
+
+                    <!-- Caesar Salad -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Caesar Salad</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">5</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Romaine lettuce, Renee’s mighty Caesar dressing, Parmesan cheese, garlic and herb croutons
+                        </p>
+                    </div>
+
+                    <!-- Caprese Salad -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Caprese Salad</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">12</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Vine-ripened tomatoes, fresh mozzarella, basil, extra virgin olive oil, aged balsamic glaze
+                        </p>
+                    </div>
+
+                    <!-- Garlic Confit Bruschetta -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Garlic Confit Bruschetta</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">12</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Zippy’s artisan bread, roasted garlic confit, vine-ripened tomatoes, basil, sea salt, extra virgin olive oil
+                        </p>
+                    </div>
+
+                    <!-- Arancini di Riso -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Arancini di Riso</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">15</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Risotto, mozzarella cheese, Parmesan, marinara sauce, deep fried
+                        </p>
+                    </div>
+
+                    <!-- Antipasto Skewers -->
+                    <div class="bg-stone-900/70 border border-stone-700/60 rounded-2xl p-6 hover:border-gold-400/40 transition-colors">
+                        <div class="flex items-baseline justify-between gap-2 mb-3">
+                            <h3 class="font-serif text-lg font-bold text-white">Antipasto Skewers</h3>
+                            <span class="font-serif text-2xl font-bold text-gold-300">15</span>
+                        </div>
+                        <p class="text-sm text-stone-300 leading-relaxed">
+                            Fresh mozzarella, cherry tomatoes, Genoa salami, marinated olives, basil balsamic glaze
+                        </p>
+                    </div>
+
+                </div>
+            </div>
+
+            <!-- Chef Zip's Note & Contact Block -->
+            <div class="bg-gradient-to-br from-stone-900 via-charcoal-800 to-stone-900 border border-gold-400/30 rounded-2xl p-6 sm:p-8 text-center">
+                <p class="text-gold-300 font-serif text-lg sm:text-xl font-bold mb-3">
+                    We take requests! Let us know if you have any ideas for your event.
+                </p>
+                <p class="text-sm text-stone-300 max-w-2xl mx-auto leading-relaxed mb-6">
+                    Everything is prepared by us, at or right before the event. Satisfaction guaranteed. Local ingredients as much as possible. Contact us with any questions about the menu.
+                </p>
+                
+                <div class="inline-block border-t border-b border-stone-700/80 py-2 px-6 mb-6">
+                    <span class="font-serif italic text-xl text-ember-400">- Chef Zip</span>
+                </div>
+
+                <div class="flex flex-col sm:flex-row items-center justify-center gap-4 sm:gap-10 text-sm">
+                    <a href="mailto:steven.dennison160@gmail.com" class="flex items-center gap-2 text-stone-200 hover:text-gold-300 transition-colors">
+                        <span class="text-gold-400">✉️</span>
+                        <span class="font-medium">steven.dennison160@gmail.com</span>
+                    </a>
+                    <a href="tel:6136629744" class="flex items-center gap-2 text-stone-200 hover:text-gold-300 transition-colors">
+                        <span class="text-gold-400">📞</span>
+                        <span class="font-medium">(613) 662-9744</span>
+                    </a>
+                </div>
+            </div>
+
+            <!-- Page 2 Footer Indicator -->
+            <footer class="mt-10 pt-4 border-t border-stone-800 flex items-center justify-between text-[11px] text-stone-500">
+                <span>Zippy's Mobile Pizza Catering</span>
+                <span>Page 2 of 2</span>
+            </footer>
+        </section>
+
+    </main>
+
+    <!-- Utility JavaScript -->
+    <script>
+        function showToast(message) {
+            const toast = document.getElementById('toast');
+            const toastMsg = document.getElementById('toast-message');
+            toastMsg.textContent = message;
+            toast.classList.remove('hidden');
+            
+            // Trigger animation
+            setTimeout(() => {
+                toast.classList.remove('translate-y-4', 'opacity-0');
+            }, 10);
+
+            setTimeout(() => {
+                toast.classList.add('translate-y-4', 'opacity-0');
+                setTimeout(() => toast.classList.add('hidden'), 300);
+            }, 2500);
+        }
+
+        function copyContactInfo() {
+            const textToCopy = "Zippy's Mobile Pizza Catering - Chef Zip\nEmail: steven.dennison160@gmail.com\nPhone: (613) 662-9744";
+            const textarea = document.createElement('textarea');
+            textarea.value = textToCopy;
+            textarea.style.position = 'fixed';
+            textarea.style.opacity = '0';
+            document.body.appendChild(textarea);
+            textarea.select();
+            try {
+                document.execCommand('copy');
+                showToast('Contact details copied to clipboard!');
+            } catch (err) {
+                showToast('Could not copy contact details.');
+            }
+            document.body.removeChild(textarea);
+        }
+    </script>
 </body>
 </html>
